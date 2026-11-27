@@ -55,7 +55,7 @@ def foldMapOf (l : Getting r s a) (f : a → r) (src : s) : r :=
   (l (fun x => ⟨f x⟩) src).get
 
 def toListOf (l : SimpleFold s a) (src : s) : List a :=
-  foldMapOf (r := FreeMonoid a) l FreeMonoid.of src
+  (foldMapOf (r := FreeMonoid a) l FreeMonoid.of src).toList
 
 /-- The first element of a fold if it's nonempty. -/
 def preview (l : SimpleFold s a) (src : s) : Option a :=
